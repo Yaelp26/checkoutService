@@ -32,3 +32,8 @@ htmlcov/
 build/
 dist/
 *.egg-info/
+
+# Archivos contexto
+claude.md
+contracts/
+
