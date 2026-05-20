@@ -33,8 +33,8 @@ class Cart(Base):
     )
 
     cart_id     = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    user_id     = Column(UUID(as_uuid=True), nullable=True)
-    guest_id    = Column(UUID(as_uuid=True), nullable=True)
+    user_id     = Column(Text, nullable=True)   # string de Equipo 1, ej. "usr_12345abc"
+    guest_id    = Column(Text, nullable=True)   # sessionId del guest token de Equipo 1
     guest_token = Column(Text, nullable=True, unique=True)
     status      = Column(String(20), nullable=False, server_default="ACTIVE")
     currency    = Column(String(5),  nullable=False, server_default="MXN")
@@ -86,6 +86,7 @@ class CheckoutSession(Base):
     status           = Column(String(30), nullable=False, server_default="STARTED")
     items_snapshot   = Column(JSONB, nullable=False)
     shipping_address = Column(JSONB, nullable=True)
+    payment_method   = Column(Text, nullable=True)   # card | cash — requerido por Equipo 4
     last_event_at    = Column(DateTime(timezone=True), nullable=True)
     created_at       = Column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
 
@@ -138,8 +139,8 @@ class Order(Base):
     checkout_id     = Column(UUID(as_uuid=True),
                              ForeignKey("checkout_sessions.checkout_id"),
                              nullable=False, unique=True)
-    user_id         = Column(UUID(as_uuid=True), nullable=True)
-    guest_id        = Column(UUID(as_uuid=True), nullable=True)
+    user_id         = Column(Text, nullable=True)   # string de Equipo 1
+    guest_id        = Column(Text, nullable=True)
     status          = Column(String(20), nullable=False, server_default="CREATED")
     subtotal        = Column(Numeric(12, 2), nullable=False)
     currency        = Column(String(5), nullable=False, server_default="MXN")
