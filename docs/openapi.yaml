@@ -640,7 +640,7 @@ components:
 
     ConfirmCheckoutRequest:
       type: object
-      required: [idempotencyKey]
+      required: [idempotencyKey, method]
       additionalProperties: false
       properties:
         idempotencyKey:
@@ -649,6 +649,12 @@ components:
             Must match the key returned by the create checkout call.
             This value will be forwarded as the Idempotency-Key header
             to the Payments Service (Team 4).
+        method:
+          type: string
+          enum: [card, cash]
+          description: >
+            Payment method required by Payments Service (Team 4).
+            card = debit/credit card, cash = cash payment.
 
     ConfirmCheckoutResponse:
       type: object
